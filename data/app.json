@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "0.1",
+  "appId": "sono-saki",
+  "appName": "支援の、その先に。（仮称）",
+  "audience": "professional",
+  "cases": [
+    { "id": "case01", "file": "./data/cases/case01.json" }
+  ],
+  "reviewItems": [
+    "研究の思想を適切に反映しているか",
+    "事例設定は妥当か",
+    "支援上の重要な視点に不足がないか",
+    "専門職の教育に活用できるか",
+    "実務への応用可能性があるか",
+    "誤解を招く表現がないか",
+    "追加したい機能や事例は何か"
+  ]
+}
