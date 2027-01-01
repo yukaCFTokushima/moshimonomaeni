@@ -16,6 +16,8 @@ html,body{margin:0;background:#FAF6EE;color:#2B2A27;font-family:"BIZ UDPGothic",
 *{box-sizing:border-box}
 a{color:#1E5E5A}
 a:hover{color:#164845}
+.udc-side{display:none}
+@media (min-width:1040px){.udc-side{display:block}.udc-fold{display:none}}
 button{font-family:inherit}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4E3F86;outline-offset:3px}
 </style>
@@ -59,7 +61,16 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
     </sc-if>
   </header>
 
-  <main style="width:100%;max-width:560px;padding:20px 16px 56px;zoom:{{ zoom }}">
+  <div style="width:100%;display:flex;justify-content:center;align-items:flex-start;gap:40px">
+  <sc-if value="{{ is.top }}" hint-placeholder-val="{{ false }}"><aside class="udc-side" aria-label="アーバンデータチャレンジ2026 作品の説明" style="flex:none;width:380px;margin:28px 0 56px;padding:24px;box-sizing:border-box;border-radius:24px;background:#F3EFE6;border:1px solid #E2DACB"><p style="margin:0 0 12px;font-size:13px;font-weight:700;color:#4E3F86">アーバンデータチャレンジ2026 応募作品</p><div style="display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:23px;line-height:1.5">窓口には来ない人が、<br>コーヒーなら話しに来る。</h2><p style="margin:0;font-size:16px;line-height:1.8">徳島の日曜市の雑談から生まれた作品です。そこで聞いた「困る前の迷い」と専門職の知恵を、データと物語にしました。</p></div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div style="background:#E5EFD9;border-radius:16px;padding:12px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:24px;font-weight:700;color:#1E5E5A;line-height:1.3">約900名</div><div style="font-size:13px;line-height:1.5">2025年度の雑談の場、45回の延べ人数</div></div><div style="background:#E5EFD9;border-radius:16px;padding:12px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:24px;font-weight:700;color:#1E5E5A;line-height:1.3">82%</div><div style="font-size:13px;line-height:1.5">雑談の場に「満足」以上（100人中82人）</div></div></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:15px;color:#1E5E5A">まず見てほしい3つ</h3><button onClick="{{ udcEp1 }}" style="width:100%;min-height:56px;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 14px;border:2px solid #DDD6C8;border-radius:16px;background:#FFFFFF;color:#2B2A27;cursor:pointer" style-hover="border-color:#1E5E5A;background:#F3F8F6"><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:700;line-height:1.5">第1話を体験する</span><span style="font-size:14px;line-height:1.5;color:#5A574F">突然の入院・約3分</span></span><span aria-hidden="true" style="font-size:20px;color:#1E5E5A">›</span></button><button onClick="{{ udcRoles }}" style="width:100%;min-height:56px;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 14px;border:2px solid #DDD6C8;border-radius:16px;background:#FFFFFF;color:#2B2A27;cursor:pointer" style-hover="border-color:#1E5E5A;background:#F3F8F6"><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:700;line-height:1.5">「身元保証人」を分けてみる</span><span style="font-size:14px;line-height:1.5;color:#5A574F">9つの困りごとと、23の支え方</span></span><span aria-hidden="true" style="font-size:20px;color:#1E5E5A">›</span></button><button onClick="{{ showPro }}" style="width:100%;min-height:56px;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 14px;border:2px solid #DDD6C8;border-radius:16px;background:#FFFFFF;color:#2B2A27;cursor:pointer" style-hover="border-color:#1E5E5A;background:#F3F8F6"><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:700;line-height:1.5">支援者の画面を見る</span><span style="font-size:14px;line-height:1.5;color:#5A574F">支援する人のための、もうひとつのアプリ</span></span><span aria-hidden="true" style="font-size:20px;color:#1E5E5A">›</span></button></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h3 style="margin:0;font-size:15px;color:#1E5E5A">使っているデータ</h3><p style="margin:0;font-size:15px;line-height:1.8">・徳島市の相談先など{{ udcRes }}件（出典つき）<br>・「身元保証人」の9つの役割と、23の支え方<br>・徳島県の人口と高齢化率</p><button onClick="{{ toSources }}" style="align-self:flex-start;min-height:44px;padding:0;border:none;background:transparent;color:#1E5E5A;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer">データと出典</button></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h3 style="margin:0;font-size:15px;color:#1E5E5A">ほかの街で使うには</h3><p style="margin:0;font-size:15px;line-height:1.8">話と相談先は、画面と分けたJSONデータです。差し替えて、その街の版にできます。</p></div>
+  <p style="margin:0;font-size:13px;line-height:1.7;color:#5A574F">試作版です。人物と事例は架空です。</p>
+</div></aside></sc-if>
+  <main style="width:100%;max-width:560px;min-width:0;padding:20px 16px 56px;zoom:{{ zoom }}">
 
     <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
       <p style="font-size:18px;color:#5A574F;text-align:center;padding:60px 0">読み込んでいます…</p>
@@ -68,6 +79,14 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
     <!-- 01 TOP -->
     <sc-if value="{{ is.top }}" hint-placeholder-val="{{ true }}">
       <section data-screen-label="01 トップ" style="display:flex;flex-direction:column;gap:24px">
+        <details class="udc-fold" style="background:#F3EFE6;border:1px solid #E2DACB;border-radius:18px;padding:8px 16px"><summary style="min-height:36px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#4E3F86;cursor:pointer"><span style="flex:1">アーバンデータチャレンジ2026<br>作品の説明を見る</span><span aria-hidden="true" style="font-size:20px">＋</span></summary><div style="padding:14px 0 8px"><div style="display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:23px;line-height:1.5">窓口には来ない人が、<br>コーヒーなら話しに来る。</h2><p style="margin:0;font-size:16px;line-height:1.8">徳島の日曜市の雑談から生まれた作品です。そこで聞いた「困る前の迷い」と専門職の知恵を、データと物語にしました。</p></div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div style="background:#E5EFD9;border-radius:16px;padding:12px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:24px;font-weight:700;color:#1E5E5A;line-height:1.3">約900名</div><div style="font-size:13px;line-height:1.5">2025年度の雑談の場、45回の延べ人数</div></div><div style="background:#E5EFD9;border-radius:16px;padding:12px"><div style="font-family:'Zen Maru Gothic',sans-serif;font-size:24px;font-weight:700;color:#1E5E5A;line-height:1.3">82%</div><div style="font-size:13px;line-height:1.5">雑談の場に「満足」以上（100人中82人）</div></div></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:15px;color:#1E5E5A">まず見てほしい3つ</h3><button onClick="{{ udcEp1 }}" style="width:100%;min-height:56px;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 14px;border:2px solid #DDD6C8;border-radius:16px;background:#FFFFFF;color:#2B2A27;cursor:pointer" style-hover="border-color:#1E5E5A;background:#F3F8F6"><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:700;line-height:1.5">第1話を体験する</span><span style="font-size:14px;line-height:1.5;color:#5A574F">突然の入院・約3分</span></span><span aria-hidden="true" style="font-size:20px;color:#1E5E5A">›</span></button><button onClick="{{ udcRoles }}" style="width:100%;min-height:56px;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 14px;border:2px solid #DDD6C8;border-radius:16px;background:#FFFFFF;color:#2B2A27;cursor:pointer" style-hover="border-color:#1E5E5A;background:#F3F8F6"><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:700;line-height:1.5">「身元保証人」を分けてみる</span><span style="font-size:14px;line-height:1.5;color:#5A574F">9つの困りごとと、23の支え方</span></span><span aria-hidden="true" style="font-size:20px;color:#1E5E5A">›</span></button><button onClick="{{ showPro }}" style="width:100%;min-height:56px;text-align:left;display:flex;align-items:center;gap:10px;padding:8px 14px;border:2px solid #DDD6C8;border-radius:16px;background:#FFFFFF;color:#2B2A27;cursor:pointer" style-hover="border-color:#1E5E5A;background:#F3F8F6"><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:700;line-height:1.5">支援者の画面を見る</span><span style="font-size:14px;line-height:1.5;color:#5A574F">支援する人のための、もうひとつのアプリ</span></span><span aria-hidden="true" style="font-size:20px;color:#1E5E5A">›</span></button></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h3 style="margin:0;font-size:15px;color:#1E5E5A">使っているデータ</h3><p style="margin:0;font-size:15px;line-height:1.8">・徳島市の相談先など{{ udcRes }}件（出典つき）<br>・「身元保証人」の9つの役割と、23の支え方<br>・徳島県の人口と高齢化率</p><button onClick="{{ toSources }}" style="align-self:flex-start;min-height:44px;padding:0;border:none;background:transparent;color:#1E5E5A;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer">データと出典</button></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h3 style="margin:0;font-size:15px;color:#1E5E5A">ほかの街で使うには</h3><p style="margin:0;font-size:15px;line-height:1.8">話と相談先は、画面と分けたJSONデータです。差し替えて、その街の版にできます。</p></div>
+  <p style="margin:0;font-size:13px;line-height:1.7;color:#5A574F">試作版です。人物と事例は架空です。</p>
+</div></div></details>
         <div style="text-align:center;padding-top:8px">
           <h1 style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:40px;line-height:1.3;letter-spacing:0.02em">もしも、の前に。</h1>
           <div style="width:220px;height:8px;margin:2px auto 0;border-radius:4px;background:#F3D26B"></div>
@@ -595,6 +614,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #4
     </sc-if>
 
   </main>
+  </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;top&quot;,&quot;persona&quot;,&quot;episodes&quot;,&quot;admit&quot;,&quot;worries&quot;,&quot;support&quot;,&quot;roles&quot;,&quot;event&quot;,&quot;insight&quot;,&quot;next&quot;,&quot;survey&quot;,&quot;end&quot;,&quot;sources&quot;],&quot;default&quot;:&quot;top&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;デモ&quot;}}">
@@ -652,7 +672,7 @@ class Component extends DCLogic {
       toggleBig: () => this.setState(s => ({ big: !s.big })),
       canQuit: ['persona', 'episodes', 'admit', 'worries', 'support', 'roles', 'event', 'outcome', 'insight', 'reflect', 'next', 'recap'].includes(st.screen),
       quit: () => this.go('end'),
-      start: () => this.go('persona'), toAbout: () => this.go('about'), toSources: () => this.go('sources'),
+      start: () => this.go('persona'), toAbout: () => this.go('about'), udcEp1: () => this.go('admit'), udcRoles: () => this.go('roles'), toSources: () => this.go('sources'),
       ethics: ['あなたに代わって何かを決めることはしません', '選択肢に点数や正解・不正解をつけません', '医療行為をすすめることはしません', '家族がいることを前提にしません', '今は決めない権利、あとから考えを変える権利を大切にします', '特定の契約、サービス、事業者をすすめません', 'いつでも中断・スキップできます', '入力した内容を外部に送信しません'],
       implemented: ['美智子さん（架空）の物語（第1話・第3話）', '「身元保証人」の役割を9つに分けて知る体験', '選択による分岐', '気づき・振り返り・次の一歩', '体験後アンケートと回答の出力'],
       future: ['第2話・第4話・第5話', '私の暮らしを支える人たち', 'もしも事典', 'ほかの人物の物語', '生成AIによる気持ちの整理', '地域情報の自動収集', '制度の検索']
@@ -726,7 +746,7 @@ class Component extends DCLogic {
       const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
       return '\ufeff' + [cols.join(','), ...rows.map(r => cols.map(c => esc(Array.isArray(r[c]) ? r[c].join(' / ') : r[c])).join(','))].join('\r\n'); };
     return {
-      ...base, persona, ev, choiceList, pick, bridge, hasBridge: !!bridge,
+      ...base, udcRes: d.resources.length, persona, ev, choiceList, pick, bridge, hasBridge: !!bridge,
       regionStat: d.datasets.find(x => x.id === persona.regionStatId),
       eventLabel: st.eventIdx === 0 ? '03 最初の選択' : '05 次の出来事',
       pickResources: pick.outcome.resourceIds.map(resById).filter(Boolean).map(r => this.mapRes(r)),
